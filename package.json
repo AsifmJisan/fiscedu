@@ -1,0 +1,21 @@
+{
+  "name": "fasc-school-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Future International School & College — Modern Mobile-First School Management Portal (Next.js + Hono + Docker PostgreSQL)",
+  "scripts": {
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f postgres",
+    "db:push": "pnpm --filter @fasc/api db:push",
+    "db:seed": "pnpm --filter @fasc/api db:seed",
+    "dev:api": "pnpm --filter @fasc/api dev",
+    "dev:web": "pnpm --filter @fasc/web dev",
+    "dev": "concurrently -n api,web -c cyan,magenta \"pnpm dev:api\" \"pnpm dev:web\"",
+    "build": "pnpm --filter @fasc/api build && pnpm --filter @fasc/web build",
+    "lint": "pnpm --filter @fasc/web lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
